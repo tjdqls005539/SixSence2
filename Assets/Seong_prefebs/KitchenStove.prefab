@@ -37,7 +37,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 10, y: 10}
+  m_SizeDelta: {x: 3, y: 3}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &8876182633803316723
 Canvas:
@@ -151,7 +151,7 @@ GameObject:
   - component: {fileID: 4762452351426368222}
   - component: {fileID: 5218204806005669478}
   m_Layer: 0
-  m_Name: "\uC784\uC2DC \uC2A4\uD1A0\uBE0C"
+  m_Name: KitchenStove
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -166,7 +166,7 @@ Transform:
   m_GameObject: {fileID: 3955741232409196454}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.18, y: 1.09, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -215,15 +215,15 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: a5331ce198395754e82f5afa0b6ff3e7, type: 3}
+  m_Sprite: {fileID: -1662269273, guid: 51c328a586b6d4f49842629021f4d88c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 19.2, y: 10.8}
+  m_Size: {x: 1.49, y: 2.02}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!61 &4762452351426368222
@@ -258,18 +258,18 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.23215437, y: 0.054427207}
+  m_Offset: {x: -0.010244846, y: 0.01604426}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 19.2, y: 10.8}
-    newSize: {x: 19.2, y: 10.8}
+    oldSize: {x: 1.49, y: 2.02}
+    newSize: {x: 1.49, y: 2.02}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1.4529686, y: 1.9837474}
+  m_Size: {x: 1.4969559, y: 2.0167363}
   m_EdgeRadius: 0
 --- !u!114 &5218204806005669478
 MonoBehaviour:
@@ -283,7 +283,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e090d6bfdad63941b9762d480f1e909, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _maxLev: 3
   foodSpawnPoint: {fileID: 8696432351602424152}
   cookingSlider: {fileID: 8045908945253161013}
 --- !u!1 &5536586403193283673
@@ -311,7 +310,7 @@ Transform:
   m_GameObject: {fileID: 5536586403193283673}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.2, y: 0.7, z: -1}
+  m_LocalPosition: {x: 0, y: 0.5, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -352,8 +351,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.19, y: 1.35}
-  m_SizeDelta: {x: 150, y: 10}
+  m_AnchoredPosition: {x: 0.006570339, y: 1.175}
+  m_SizeDelta: {x: 134.03314, y: 9.65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8045908945253161013
 MonoBehaviour:

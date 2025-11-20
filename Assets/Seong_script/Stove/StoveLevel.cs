@@ -25,7 +25,7 @@ public class StoveLevel : MonoBehaviour
 
             if (stoveLevel != currentDisplayedLevel)
             {
-                levelText.text = "Lv : " + stoveLevel.ToString();
+                levelText.text = "(MAX Lv : 3)Lv : " + stoveLevel.ToString();
                 currentDisplayedLevel = stoveLevel;
             }
         }

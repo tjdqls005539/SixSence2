@@ -83,7 +83,7 @@ public class TimeManager : MonoBehaviour
     void EndGame()
     {
         gameActive = false;
-
+        GameOver();
         if (ClosingPanel != null)
             ClosingPanel.SetActive(true);
 
@@ -93,5 +93,25 @@ public class TimeManager : MonoBehaviour
     public bool IsGameActive()
     {
         return gameActive;
+    }
+    public void GameOver()
+    {
+        Stove[] allStoves = FindObjectsOfType<Stove>();
+        foreach (Stove stove in allStoves)
+        {
+            stove.ClearStove();
+        }
+
+        Dish[] allDishes = FindObjectsOfType<Dish>();
+        foreach (Dish dish in allDishes)
+        {
+            dish.ClearDish();
+        }
+        
+        Customer[] allCustomers = FindObjectsOfType<Customer>();
+        foreach (Customer customer in allCustomers)
+        {
+            customer.ClearCustomer();
+        }
     }
 }

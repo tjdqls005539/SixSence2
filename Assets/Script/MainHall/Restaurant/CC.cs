@@ -32,25 +32,10 @@ public class CC : MonoBehaviour
         // hasDish는 그대로 두어 다른 손님이 못 앉게 유지
         Debug.Log(gameObject.name + "에서 손님이 떠났습니다.");
     }
+    public void ClearState()
+    {
+        hasDish = false;
+        isOccupied = false;
+        isReserved = false;
+    }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

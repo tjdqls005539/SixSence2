@@ -18,28 +18,22 @@ public class CCManager : MonoBehaviour
 
     public CC GetAvailableChair()
     {
-        foreach (CC c in chairs)
+        List<CC> availableChairs = new List<CC>();
+
+        foreach (CC chair in chairs)
         {
-            if (!c.isOccupied && !c.isReserved)
+            if (!chair.isReserved && !chair.isOccupied && !chair.hasDish)
             {
-                return c;
+                availableChairs.Add(chair);
             }
         }
+
+        if (availableChairs.Count > 0)
+        {
+            int randomIndex = Random.Range(0, availableChairs.Count);
+            return availableChairs[randomIndex];
+        }
+
         return null;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

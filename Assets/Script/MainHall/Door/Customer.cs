@@ -146,9 +146,16 @@ public class Customer : MonoBehaviour
         // 3초 식사
         yield return new WaitForSeconds(3f);
 
-        // 접시 생성
+        // 1. 접시 생성 (더러운 접시 남기기)
         CreateDishOnChair();
 
+        // 2. [중요] 의자에게 "나 떠난다"고 알려줌 (isOccupied = false로 변경)
+        if (targetChair != null)
+        {
+            targetChair.Leave(); // CC 스크립트에 있는 Leave 함수 호출
+        }
+
+        // 3. 상태 변경 (계산대로 이동 시작)
         orderCompleted = true;
         leaveState = LeaveState.GoingToCounter;
         isEating = false;
@@ -175,6 +182,13 @@ public class Customer : MonoBehaviour
         switch (leaveState)
         {
             case LeaveState.GoingToCounter:
+                // 카운터 위치가 연결 안 되어 있으면 에러 방지
+                if (counterPosition == null)
+                {
+                    Debug.LogError("Counter Position이 연결되지 않았습니다!");
+                    return;
+                }
+
                 target = counterPosition.position;
                 MoveTowards(target);
                 if (Vector2.Distance(rb.position, target) < 0.1f)
@@ -185,6 +199,13 @@ public class Customer : MonoBehaviour
                 break;
 
             case LeaveState.GoingToExit:
+                // 출구 위치가 연결 안 되어 있으면 에러 방지
+                if (exitPositionTransform == null)
+                {
+                    Destroy(gameObject); // 출구 모르면 그냥 삭제
+                    return;
+                }
+
                 target = exitPositionTransform.position;
                 MoveTowards(target);
                 if (Vector2.Distance(rb.position, target) < 0.1f)
@@ -200,67 +221,18 @@ public class Customer : MonoBehaviour
     public bool IsSeated => hasSat && (!orderCompleted || isEating);
 
     public void CompleteOrder() => orderCompleted = true;
+
+    public void ClearCustomer()
+    {
+        if (targetChair != null)
+        {
+            targetChair.ClearState();
+        }
+
+        if (orderIconGO != null)
+        {
+            Destroy(orderIconGO);
+        }
+        Destroy(gameObject);
+    }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

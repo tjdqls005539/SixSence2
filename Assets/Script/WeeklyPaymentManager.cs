@@ -10,6 +10,10 @@ public class WeeklyPaymentManager : MonoBehaviour
     public int baseAmount = 1000;
     public int dayCounter = 0;
 
+    [Header("할당금 관리")]
+    public int currentWeekQuota;    // 이번 주 차감할 금액
+    public int nextWeekQuota;       // 다음 주 지급 예정 금액
+
     [Header("UI 슬롯")]
     public TMP_Text todayDayText;
     public TMP_Text currentWeekAmountText;
@@ -19,6 +23,7 @@ public class WeeklyPaymentManager : MonoBehaviour
     [Header("패널 설정")]
     public GameObject OpeningPanel;
     public GameObject ResultPanel;
+    public GameObject GameOverPanel;
 
     private string[] daysOfWeek = { "월", "화", "수", "목", "금", "토", "일" };
     private bool isOpeningActive = false;
@@ -32,6 +37,10 @@ public class WeeklyPaymentManager : MonoBehaviour
 
     void Start()
     {
+        // 초기 할당금 설정
+        currentWeekQuota = baseAmount;
+        nextWeekQuota = baseAmount + 100;
+
         UpdateUI();
 
         // OpeningPanel 켜기
@@ -44,6 +53,9 @@ public class WeeklyPaymentManager : MonoBehaviour
         // ResultPanel 시작 시 꺼주기
         if (ResultPanel != null)
             ResultPanel.SetActive(false);
+
+        if (GameOverPanel != null)
+            GameOverPanel.SetActive(false);
 
         // TimeManager 이벤트 구독
         if (TimeManager.Instance != null)
@@ -67,16 +79,14 @@ public class WeeklyPaymentManager : MonoBehaviour
         int currentDayIndex = dayCounter % 7;
         int currentWeek = dayCounter / 7;
 
-        int currentWeekAmount = baseAmount + currentWeek * 100;
-        int nextWeekAmount = baseAmount + (currentWeek + 1) * 100;
         int daysUntilNextPayment = 7 - (currentDayIndex + 1);
 
         if (todayDayText != null)
             todayDayText.text = $"오늘의 요일 : {daysOfWeek[currentDayIndex]}요일";
         if (currentWeekAmountText != null)
-            currentWeekAmountText.text = $"이번 주 할당금: {currentWeekAmount}원";
+            currentWeekAmountText.text = $"이번 주 할당금: {currentWeekQuota}원";
         if (nextWeekAmountText != null)
-            nextWeekAmountText.text = $"다음 주 할당금: {nextWeekAmount}원";
+            nextWeekAmountText.text = $"다음 주 할당금: {nextWeekQuota}원";
         if (daysUntilPaymentText != null)
             daysUntilPaymentText.text = $"다음 할당금까지 남은 일 수: {daysUntilNextPayment}일";
     }
@@ -97,14 +107,12 @@ public class WeeklyPaymentManager : MonoBehaviour
             spawner.StartSpawning();
     }
 
-    // TimeManager ClosePanel 키 입력 후 호출
     void ShowResultPanel()
     {
         if (ResultPanel != null)
             ResultPanel.SetActive(true);
     }
 
-    // ResultPanel에서 다음 날로 넘어갈 때 호출
     public void PrepareNextDay()
     {
         // ResultPanel 닫기
@@ -127,9 +135,44 @@ public class WeeklyPaymentManager : MonoBehaviour
         if (MoneyManager.Instance != null)
             MoneyManager.Instance.StartNewRound();
 
+        // 남은 일 수 체크 → 이번 주 할당금 처리
+        int currentDayIndex = dayCounter % 7;
+        if (currentDayIndex == 0) // 주가 끝나면
+        {
+            ProcessWeeklyQuota();
+        }
+
         // OpeningPanel 켜기
         if (OpeningPanel != null)
             StartCoroutine(WaitAndEnableInput());
+
+        // UI 갱신
+        UpdateUI();
+    }
+
+    private void ProcessWeeklyQuota()
+    {
+        int playerMoney = MoneyManager.Instance.totalMoney;
+
+        if (playerMoney < currentWeekQuota)
+        {
+            // 보유 금액 부족 → 게임 오버
+            if (GameOverPanel != null)
+                GameOverPanel.SetActive(true);
+
+            Debug.Log("게임오버! 보유 금액 부족");
+        }
+        else
+        {
+            // 보유 금액 충분 → 이번 할당금 차감
+            MoneyManager.Instance.totalMoney -= currentWeekQuota;
+            MoneyManager.Instance.UpdateUI(); // UI 갱신
+
+            // 다음 주 할당금으로 갱신
+            currentWeekQuota = nextWeekQuota;
+            nextWeekQuota += 100; // 예: 다음 주 할당금 증가량
+            Debug.Log($"이번 주 할당금 {currentWeekQuota}원 차감 완료. 다음 할당금 {nextWeekQuota}원 예정.");
+        }
     }
 
     IEnumerator WaitAndEnableInput()
@@ -141,6 +184,7 @@ public class WeeklyPaymentManager : MonoBehaviour
         inputLock = false;
     }
 }
+
 
 
 

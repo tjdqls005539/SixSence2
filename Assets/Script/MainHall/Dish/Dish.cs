@@ -42,6 +42,10 @@ public class Dish : MonoBehaviour
         if (spriteRenderer != null) spriteRenderer.sortingOrder = originalSortingOrder;
         if (isOverTrash)
         {
+            if (linkedChair != null)
+            {
+                linkedChair.ClearState();
+            }
             Destroy(gameObject);
         }
         else
@@ -72,10 +76,12 @@ public class Dish : MonoBehaviour
             isOverTrash = false;
         }
     }
+    public void ClearDish()
+    {
+        if (linkedChair != null)
+        {
+            linkedChair.ClearState();
+        }
+        Destroy(gameObject);
+    }
 }
-
-
-
-
-
-

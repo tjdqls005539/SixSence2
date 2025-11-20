@@ -102,7 +102,7 @@ MonoBehaviour:
   moveSpeed: 10
   obstacleLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   foodOptions:
   - {fileID: 11400000, guid: aba3393590420184b9ae3930643a42be, type: 2}
   - {fileID: 11400000, guid: 1ee0fe3ce65ef9e41813ce3e86a95d2f, type: 2}

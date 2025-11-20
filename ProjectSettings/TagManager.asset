@@ -7,6 +7,9 @@ TagManager:
   - Trash
   - Food
   - BurntFood
+  - Counter
+  - Obstacle
+  - Plate
   layers:
   - Default
   - TransparentFX
@@ -16,7 +19,7 @@ TagManager:
   - UI
   - 
   - 
-  - 
+  - Obstacle
   - 
   - 
   - 

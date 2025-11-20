@@ -15,13 +15,8 @@ public class ResultPanelController : MonoBehaviour
             return;
         }
 
-        visitedCustomersCountText.text = $"이번 라운드 방문 손님 수: {MoneyManager.Instance.visitedCustomersCount}";
+        visitedCustomersCountText.text = $"오늘 방문 손님 수: {MoneyManager.Instance.visitedCustomersCount}";
         totalMoneyText.text = $"현재 보유 금액: {MoneyManager.Instance.totalMoney}원";
-        roundEarningsText.text = $"이번 라운드 수익: {MoneyManager.Instance.roundEarnings}원";
+        roundEarningsText.text = $"오늘 수익: {MoneyManager.Instance.roundEarnings}원";
     }
 }
-
-
-
-
-

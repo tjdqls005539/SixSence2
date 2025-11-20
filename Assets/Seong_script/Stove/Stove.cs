@@ -24,6 +24,7 @@ public class Stove : MonoBehaviour
 
     private void OnMouseDown()
     {
+        if (EventSystem.current.IsPointerOverGameObject()) return;
         if (isCooking)
         {
             return;
@@ -146,5 +147,29 @@ public class Stove : MonoBehaviour
             StoveManager.Instance.UpgradeAllStoves();
         }
         else return;
+    }
+    public void ClearStove()
+    {
+        StopAllCoroutines();
+        isCooking = false;
+
+        if (cookingSlider != null)
+        {
+            cookingSlider.gameObject.SetActive(false);
+        }
+
+        if (foodSpawnPoint != null)
+        {
+            float checkRadius = 0.1f;
+            Collider2D[] hits = Physics2D.OverlapCircleAll(foodSpawnPoint.position, checkRadius);
+
+            foreach (Collider2D hit in hits)
+            {
+                if (hit.CompareTag("Food") || hit.CompareTag("BurntFood"))
+                {
+                    Destroy(hit.gameObject);
+                }
+            }
+        }
     }
 }
